@@ -4,7 +4,7 @@ An interactive delivery-route optimizer. Drop stops on the map, and Waypoint fin
 short round-trip that visits every stop and returns to the depot — the
 **Traveling Salesman Problem**, solved with a nearest-neighbor + 2-opt heuristic.
 
-> Tip: add a screenshot here once it's deployed — recruiters look at the visuals first.
+![Waypoint — an optimized delivery route traced along real Boston streets](preview.png)
 
 ## Features
 

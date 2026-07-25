@@ -25,16 +25,18 @@ server works. A tiny zero-dependency one is included:
 node server.js
 ```
 
-Then open http://localhost:5173. (Or just open `index.html` directly.)
+Then open http://localhost:5173. (Or just open `docs/index.html` directly.)
 
 ## How it works
 
 | Piece | What it does |
 | --- | --- |
-| `index.html` | Structure — the HUD sidebar and the map |
-| `style.css` | The soft dark theme |
-| `app.js` | Map, click handling, the optimizer, and OSRM road integration |
+| `docs/index.html` | Structure — the HUD sidebar and the map |
+| `docs/style.css` | The soft dark theme |
+| `docs/app.js` | Map, click handling, the optimizer, and OSRM road integration |
 | `server.js` | Optional local dev server (not needed in production) |
+
+> The site lives in `docs/` so GitHub Pages can serve it from that folder.
 
 Every distance flows through one `dist(i, j)` function, so the same optimizer runs on
 straight-line *or* real road distances without changing the algorithm.

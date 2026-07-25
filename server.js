@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = process.env.PORT || 5173;
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, "docs"); // site files live in docs/ (for GitHub Pages)
 
 const TYPES = {
   ".html": "text/html",

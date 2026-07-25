@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAYPOINT — Route Optimizer</title>
+
+  <!-- Leaflet (map library) from CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ================= SIDEBAR / HUD ================= -->
+    <aside id="hud">
+      <header class="hud-head">
+        <div class="brand">
+          <span class="brand-mark">◇</span>
+          <span class="brand-name">WAYPOINT</span>
+        </div>
+        <div class="brand-sub">ROUTE OPTIMIZATION TERMINAL</div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-label">// MISSION STATUS</div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-val" id="stat-stops">0</div>
+            <div class="stat-key">STOPS</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val warn" id="stat-naive">—</div>
+            <div class="stat-key">NAIVE (KM)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val accent" id="stat-opt">—</div>
+            <div class="stat-key">OPTIMIZED (KM)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val good" id="stat-save">—</div>
+            <div class="stat-key">SAVED</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-label">// CONTROLS</div>
+        <button id="btn-optimize" class="btn btn-primary" disabled>
+          OPTIMIZE ROUTE
+        </button>
+        <div class="btn-row">
+          <button id="btn-toggle" class="btn" disabled>SHOW NAIVE</button>
+          <button id="btn-clear" class="btn btn-ghost">CLEAR</button>
+        </div>
+        <button id="btn-roads" class="btn btn-ghost">ROAD MODE: OFF</button>
+        <button id="btn-demo" class="btn btn-ghost">LOAD DEMO STOPS</button>
+      </section>
+
+      <section class="panel grow">
+        <div class="panel-label">// MANIFEST</div>
+        <ol id="manifest" class="manifest">
+          <li class="manifest-empty">Click the map to drop stops.<br />First stop = depot.</li>
+        </ol>
+      </section>
+
+      <footer class="hud-foot">
+        <span id="mode-flag" class="flag">AWAITING INPUT</span>
+      </footer>
+    </aside>
+
+    <!-- ================= MAP ================= -->
+    <main id="map"></main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
